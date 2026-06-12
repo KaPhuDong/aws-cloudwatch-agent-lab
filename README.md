@@ -68,8 +68,6 @@ Phần này dùng để lưu bằng chứng khi nộp lab. Hiện tại đã t�
   - `disk.used_percent`
   - dimension `InstanceId`
 
-![File cấu hình CloudWatch Agent](docs/images/01-cloudwatch-agent-config.png)
-
 - Đã tạo Terraform code:
   - EC2 Ubuntu 24.04
   - IAM Role cho EC2
@@ -77,8 +75,6 @@ Phần này dùng để lưu bằng chứng khi nộp lab. Hiện tại đã t�
   - Instance Profile gắn vào EC2
   - Security Group cho SSH
   - User Data tự động cài CloudWatch Agent và load config
-
-![Source code Terraform](docs/images/02-terraform-source-code.png)
 
 - Đã chạy thành công:
 
@@ -95,8 +91,6 @@ Providers required by configuration:
 .
 `-- provider[registry.terraform.io/hashicorp/aws] ~> 5.0
 ```
-
-![Kết quả kiểm tra Terraform local](docs/images/03-terraform-local-checks.png)
 
 ### Chưa verify được trong môi trường hiện tại
 
@@ -115,27 +109,29 @@ Chụp các màn hình sau để chứng minh lab chạy thành công:
 
 1. Terminal sau khi chạy `terraform apply -auto-approve`, có output `instance_public_ip`.
 
-![Terraform apply thành công](docs/images/04-terraform-apply-output.png)
+![Terraform apply thành công](imgs/1-tf-apply.png)
 
 2. File private key `xbrain-lab-key.pem` được tạo ở thư mục lab.
 
-![File private key được tạo](docs/images/05-private-key-created.png)
+![File private key được tạo](imgs/2-key-pem.png)
 
 3. AWS EC2 console, instance tên `xbrain-CloudWatch-Lab` đang ở trạng thái `Running`.
 
-![EC2 instance running](docs/images/06-ec2-instance-running.png)
+![EC2 instance running](imgs/3-ec2.png)
 
 4. Tab EC2 instance details, có Key Pair `xbrain-lab-key` và IAM Role/Instance Profile `xbrain-ec2-profile`.
 
-![EC2 instance details](docs/images/07-ec2-instance-details.png)
+![EC2 instance details](imgs/3-ec2.png)
 
 5. IAM Role `xbrain-ec2-cloudwatch-role`, có policy `CloudWatchAgentServerPolicy`.
 
-![IAM Role CloudWatchAgentServerPolicy](docs/images/08-iam-role-cloudwatch-policy.png)
+![IAM Role EC2](imgs/4-IAM%20role.png)
+
+![Policy CloudWatchAgentServerPolicy](imgs/5-policy.png)
 
 6. Security Group `xbrain-allow-ssh-sg`, có inbound SSH port `22`.
 
-![Security Group SSH](docs/images/09-security-group-ssh.png)
+![Security Group SSH](imgs/6-sg.png)
 
 7. SSH vào EC2 và chạy:
 
@@ -145,7 +141,7 @@ sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a status
 
 Cần chụp kết quả có status `running`.
 
-![CloudWatch Agent đang chạy](docs/images/10-cloudwatch-agent-status-running.png)
+![CloudWatch Agent đang chạy](imgs/7-running.png)
 
 8. SSH vào EC2 và chạy:
 
@@ -155,7 +151,7 @@ cat /opt/aws/amazon-cloudwatch-agent/bin/config.json
 
 Cần chụp nội dung có `mem`, `disk`, và `InstanceId`.
 
-![Config CloudWatch Agent trên EC2](docs/images/11-cloudwatch-agent-config-on-ec2.png)
+![Config CloudWatch Agent trên EC2](imgs/8-cat.png)
 
 9. CloudWatch Console:
    - Metrics
@@ -165,15 +161,11 @@ Cần chụp nội dung có `mem`, `disk`, và `InstanceId`.
    - metric `disk_used_percent`
    - dimension theo `InstanceId`
 
-![CloudWatch namespace CWAgent](docs/images/12-cloudwatch-cwagent-namespace.png)
-
-![Metric mem_used_percent](docs/images/13-cloudwatch-mem-used-percent.png)
-
-![Metric disk_used_percent](docs/images/14-cloudwatch-disk-used-percent.png)
+![CloudWatch Console](imgs/9-CloudWatch%20Console.png)
 
 10. Biểu đồ CloudWatch của `mem_used_percent` và `disk_used_percent` có datapoints.
 
-![Biểu đồ CloudWatch có datapoints](docs/images/15-cloudwatch-metrics-datapoints.png)
+![Biểu đồ CloudWatch có datapoints](imgs/10-CloudWatch%20.png)
 
 ## Cleanup
 
